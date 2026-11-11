@@ -59,12 +59,13 @@ Codex app's picker, "PM: Strategy", and a copy of the icon from `codex-plugin/as
 resolves relative to the skill folder) is generated from the backend's agent catalogue:
 
 ```
-PYTHONPATH=backend backend/.venv/bin/python claude-plugin/scripts/generate_agent_skills.py
+cd backend && PYTHONPATH=. .venv/bin/python scripts/generate_agent_skills.py   # in the Product Map monorepo
 ```
 
-The generator lives in the Product Map monorepo, outside this repository. Keep its proposal workflow in
-sync with these skills: write local files only after acceptance, and reject discarded proposals without
-restoring or deleting files or changing the Git index.
+The generator lives in the Product Map monorepo, outside this repository, and writes into this checkout
+(expected next to the monorepo, or named by `PRODUCTMAP_CODEX_PLUGIN_REPO`). Each skill calls its agent's
+own MCP tool (`run_<agent>`); proposals change local files only after acceptance, and discarding rejects
+the proposal without restoring or deleting files or changing the Git index.
 
 Support: hey@productmap.io or https://www.productmap.io/. Privacy policy:
 https://www.productmap.io/privacy-policy. Terms: https://www.productmap.io/terms-of-use.

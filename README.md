@@ -22,4 +22,5 @@ Sign in once: `codex mcp login productmap` in the CLI, or **Authenticate** in th
 Full documentation: [codex-plugin/README.md](codex-plugin/README.md). Website: https://www.productmap.io.
 Support: hey@productmap.io.
 
-This repository is published from the Product Map monorepo; changes land here on each plugin release.
+This repository is the plugin's source: edit it here. The per-agent skills are generated from the Product Map
+backend's agent catalogue by a script in the Product Map monorepo, which writes into this checkout.

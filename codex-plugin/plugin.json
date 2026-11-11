@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "product-map",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Product Map's product-management agents as skills in Codex: $pm-product-strategy-roadmap, $pm-prd-specification and friends answer with your project's knowledge base as context, inside your normal coding session, and propose knowledge changes you review like code.",
   "author": {
     "name": "Product Map",
@@ -49,14 +49,14 @@
             {
               "description": "Generate a PRD using the selected project's context. Prerequisite: complete the connection case in the same conversation. Optional asynchronous calls include wait_for_reply when generation is pending and read_chat when the reply is truncated. Review any resulting knowledge proposals without applying them unless the reviewer accepts.",
               "prompt": "Use $pm-prd-specification to draft a PRD for saved views in this project's product. Include the user problem, goals, scope, user stories, acceptance criteria, and risks. Use the project's existing context and identify any assumptions. Show any proposed knowledge changes for review before applying them.",
-              "tools_triggered": "run_agent",
-              "expected_behavior": "Call run_agent with agent_id product_prd and the selected project_id, supplying a task-specific brief. Retrieve the complete reply if generation is asynchronous or truncated, display it, and retain the returned client_session_id. The answer should address the requested PRD sections and distinguish assumptions from project facts. Proposed knowledge changes require the reviewer's acceptance."
+              "tools_triggered": "run_prd_specification",
+              "expected_behavior": "Call run_prd_specification with the selected project_id, supplying a task-specific brief. Retrieve the complete reply if generation is asynchronous or truncated, display it, and retain the returned client_session_id. The answer should address the requested PRD sections and distinguish assumptions from project facts. Proposed knowledge changes require the reviewer's acceptance."
             },
             {
               "description": "Use a second agent in the same Product Map chat. Prerequisite: run immediately after the PRD case in the same conversation. Optional asynchronous retrieval and proposal-review tools may also be used as required by the response.",
               "prompt": "Use $pm-product-strategy-roadmap to turn the saved-views PRD from my previous request into a phased release plan. Explain what belongs in the first release, what can wait, the main dependencies, and how to measure success. Do not apply knowledge changes without my acceptance.",
-              "tools_triggered": "run_agent",
-              "expected_behavior": "Call run_agent with agent_id strategy and the same project_id and client_session_id returned by the preceding case. Retrieve and display the completed roadmap reply. The response should refer to the saved-views PRD and provide release phases, dependencies, and success measures. Do not start an unrelated Product Map chat or apply proposals without acceptance."
+              "tools_triggered": "run_product_strategy_roadmap",
+              "expected_behavior": "Call run_product_strategy_roadmap with the same project_id and client_session_id returned by the preceding case. Retrieve and display the completed roadmap reply. The response should refer to the saved-views PRD and provide release phases, dependencies, and success measures. Do not start an unrelated Product Map chat or apply proposals without acceptance."
             },
             {
               "description": "Review and accept one cloud-stored knowledge proposal. Prerequisites: the connected demo project uses server-stored context, proposals are enabled, and at least two pending proposals with sample content exist. First send the prompt below. After the plugin shows a proposal and asks for a decision, reply: Accept the proposal you just showed without edits. Stop after that one decision so another proposal remains for the discard case.",
@@ -91,7 +91,7 @@
         }
       },
       "publication": {
-        "release_notes": "Initial public-directory submission of Product Map 1.0.0, bundling 25 product-management skills, OAuth-based access to the Product Map MCP server, project onboarding, and review of proposed knowledge changes. Local proposal changes require acceptance; discarding leaves files and the Git index untouched. Includes five positive and three negative review test cases."
+        "release_notes": "Product Map 1.0.1 addresses the review feedback. Each Product Map agent is now its own MCP tool (run_prd_specification, run_product_strategy_roadmap and 20 more), with its own description, input schema and annotations, instead of one run_agent tool that took an agent id. Unused chat tools that could select agents or integrations at runtime (start_chat, send_to_assistant, bind_chat_session, list_assistants) were removed. Every tool now sets readOnlyHint, destructiveHint, idempotentHint and openWorldHint to explicit booleans: accepting proposals is marked open-world because it can commit to the user's GitHub repository, and rejecting proposals is marked destructive because it cannot be undone. Local proposal changes still require acceptance, and discarding leaves files and the Git index untouched."
       }
     }
   }
