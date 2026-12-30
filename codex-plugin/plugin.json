@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "product-map",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Product Map's product-management agents as skills in Codex: $pm-product-strategy-roadmap, $pm-prd-specification and friends answer with your project's knowledge base as context, inside your normal coding session, and propose knowledge changes you review like code.",
   "author": {
     "name": "Product Map",
@@ -91,7 +91,7 @@
         }
       },
       "publication": {
-        "release_notes": "Product Map 1.0.1 addresses the review feedback. Each Product Map agent is now its own MCP tool (run_prd_specification, run_product_strategy_roadmap and 20 more), with its own description, input schema and annotations, instead of one run_agent tool that took an agent id. Unused chat tools that could select agents or integrations at runtime (start_chat, send_to_assistant, bind_chat_session, list_assistants) were removed. Every tool now sets readOnlyHint, destructiveHint, idempotentHint and openWorldHint to explicit booleans: accepting proposals is marked open-world because it can commit to the user's GitHub repository, and rejecting proposals is marked destructive because it cannot be undone. Local proposal changes still require acceptance, and discarding leaves files and the Git index untouched."
+        "release_notes": "Product Map 1.1.0 adds agents: each of the 43 Product Map agents is its own skill and its own MCP tool (run_prd_specification, run_product_strategy_roadmap and 41 more). New in this version are customer development, product-market fit and business model design, together with the agents added to Product Map since 1.0.1. The connection, proposal and annotation behaviour is unchanged from 1.0.1."
       }
     }
   }
